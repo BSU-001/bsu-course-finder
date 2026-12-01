@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your postgraduate course | Bath Spa University</title>
+<meta name="robots" content="noindex">
+<style>html,body{margin:0;background:#fff}body{padding:20px 16px 40px}</style>
+</head>
+<body>
+<main>
+<!-- ============================================================
+  Bath Spa University – Postgraduate Course Finder
+  Paste this whole block into ONE Vepple HTML/CSS container.
+  Everything is scoped to #bsu-cf so it won't clash with the page.
+
+  Course data comes from the "PG course finder" spreadsheet:
+  - A copy is built in below (generated 2026-11-25).
+  - If live Google Sheet links are set in CONFIG, the finder loads
+    the latest sheet on each visit and uses the built-in copy only
+    if the sheet can't be reached.
+  To update the built-in copy, use the snippet builder page.
+  ============================================================ -->
+<style>
+#bsu-cf{--ink:#1c1b3a;--muted:#55546b;--line:#d6d5e1;--soft:#f4f4f8;--accent:#20505F;--focus:#0072b0;--radius:14px;--cf-sticky-top:0px;
+  font-family:"Nexa","Nexa Book",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;font-size:16px;max-width:1180px;margin:0 auto;padding:0;text-align:left}
+#bsu-cf *,#bsu-cf *::before,#bsu-cf *::after{box-sizing:border-box}
+#bsu-cf h2,#bsu-cf h3,#bsu-cf p,#bsu-cf ul,#bsu-cf li{margin:0;padding:0}
+#bsu-cf ul{list-style:none}
+#bsu-cf button,#bsu-cf select,#bsu-cf input,#bsu-cf a,#bsu-cf label{font:inherit;color:inherit;margin:0;text-transform:none;letter-spacing:normal;text-shadow:none;box-shadow:none}
+#bsu-cf button{cursor:pointer;min-height:0;width:auto}
+#bsu-cf :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#bsu-cf .cf-panel:focus{outline:none}
+#bsu-cf .cf-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#bsu-cf .cf-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.15;margin-bottom:6px}
+#bsu-cf .cf-head p{color:var(--muted);margin-bottom:18px;max-width:70ch}
+#bsu-cf .cf-search{position:relative;margin-bottom:12px}
+#bsu-cf .cf-search input{width:100%;min-height:56px;padding:14px 18px 14px 50px;border:2px solid #8f8ea3;border-radius:999px;background:#fff;font-size:18px}
+#bsu-cf .cf-search input:focus{border-color:var(--focus);outline:3px solid var(--focus);outline-offset:1px}
+#bsu-cf .cf-search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--muted)}
+#bsu-cf .cf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+#bsu-cf .cf-chips>span{font-size:14px;color:var(--muted)}
+#bsu-cf .cf-chip{border:1px solid #8f8ea3;background:#fff;border-radius:999px;min-height:36px;padding:5px 14px;font-size:14px}
+#bsu-cf .cf-chip:hover{border-color:var(--ink);background:var(--soft)}
+#bsu-cf .cf-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;background:var(--soft);border-radius:var(--radius);margin-bottom:12px}
+#bsu-cf .cf-filters label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:4px;flex:1 1 220px}
+#bsu-cf .cf-filters select{min-height:46px;padding:10px 12px;border:1px solid #8f8ea3;border-radius:10px;background:#fff;font-weight:400;font-size:16px;width:100%}
+#bsu-cf .cf-btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;min-height:46px;padding:9px 18px;font-weight:700;font-size:15px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+#bsu-cf .cf-btn:hover{background:#000;border-color:#000}
+#bsu-cf .cf-btn.ghost{background:#fff;color:var(--ink)}
+#bsu-cf .cf-btn.ghost:hover{background:var(--soft)}
+#bsu-cf .cf-btn[aria-disabled="true"]{background:#fff;color:var(--muted);border-color:#b9b8c8;cursor:not-allowed}
+#bsu-cf .cf-link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:4px 2px;font-size:14px;min-height:32px}
+#bsu-cf .cf-key{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#bsu-cf .cf-key button{display:inline-flex;align-items:center;gap:6px;border:1px solid #8f8ea3;background:#fff;border-radius:999px;min-height:34px;padding:4px 12px 4px 9px;font-size:13px}
+#bsu-cf .cf-key button[aria-pressed="true"]{border-color:var(--k);background:var(--k);color:#fff}
+#bsu-cf .cf-key button[aria-pressed="true"] i{background:#fff}
+#bsu-cf .cf-key button span{color:var(--muted)}
+#bsu-cf .cf-key button[aria-pressed="true"] span{color:#fff}
+#bsu-cf .cf-key i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+#bsu-cf .cf-bar{position:sticky;top:var(--cf-sticky-top);z-index:6;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;margin:0 0 12px;border-bottom:1px solid var(--line)}
+#bsu-cf .cf-count{font-weight:700}
+#bsu-cf .cf-bar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bsu-cf .cf-hint{flex-basis:100%;font-size:14px;color:var(--muted);text-align:right}
+#bsu-cf .cf-hint:empty{display:none}
+#bsu-cf .cf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+#bsu-cf .cf-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#bsu-cf .cf-card.is-comparing{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+#bsu-cf .cf-card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+#bsu-cf .cf-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--k,var(--ink));background:var(--t,var(--soft));border-radius:999px;padding:2px 10px;margin-bottom:6px}
+#bsu-cf .cf-card h3{font-size:20px;line-height:1.25;overflow-wrap:anywhere;font-family:"Nexa Bold","Nexa","Nexa Book",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700!important;font-synthesis:weight}
+#bsu-cf thead th,#bsu-cf td a{font-family:"Nexa Bold","Nexa","Nexa Book",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700!important;font-synthesis:weight}
+#bsu-cf .cf-card p{color:var(--muted);font-size:15px}
+#bsu-cf .cf-why{font-size:13px!important;color:var(--ink)!important;background:var(--soft);border-left:3px solid var(--c);padding:4px 8px;border-radius:0 6px 6px 0}
+#bsu-cf .cf-facts{display:flex;flex-wrap:wrap;gap:6px}
+#bsu-cf .cf-facts li{font-size:13px;background:var(--soft);border-radius:6px;padding:3px 8px}
+#bsu-cf .cf-save{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #8f8ea3;background:#fff;display:grid;place-items:center;padding:0;color:var(--ink)}
+#bsu-cf .cf-save svg{width:22px;height:22px}
+#bsu-cf .cf-save[aria-pressed="true"]{background:#ffe8ee;border-color:#c0143c;color:#c0143c}
+#bsu-cf .cf-save[aria-pressed="true"] svg path{fill:currentColor}
+#bsu-cf .cf-card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;border-top:1px solid var(--line)}
+#bsu-cf .cf-check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+#bsu-cf .cf-check input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+#bsu-cf .cf-go{flex:none;width:46px;height:50px;border-radius:12px;background:var(--go,#22314E);color:#fff!important;display:inline-grid;place-items:center;text-decoration:none!important;line-height:1;padding:0;transition:background-color .15s}
+#bsu-cf .cf-go svg{display:block}
+#bsu-cf .cf-go:hover,#bsu-cf .cf-go:focus-visible{background:var(--go-h,#0098CD);color:#fff}
+#bsu-cf .cf-more{font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+#bsu-cf .cf-empty{padding:28px;text-align:center;background:var(--soft);border-radius:var(--radius);grid-column:1/-1}
+#bsu-cf .cf-empty p{margin-top:6px;color:var(--muted)}
+#bsu-cf .cf-panel{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;background:#fff}
+#bsu-cf .cf-panel[hidden]{display:none}
+#bsu-cf .cf-panel{scroll-margin-top:calc(var(--cf-sticky-top) + 90px)}
+@media (max-width:600px){#bsu-cf .cf-panel{scroll-margin-top:calc(var(--cf-sticky-top) + 130px)}}
+#bsu-cf .cf-panel h3{font-size:20px;font-weight:800;margin-bottom:10px}
+#bsu-cf .cf-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+#bsu-cf .cf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#bsu-cf .cf-share{display:none;margin-top:10px;width:100%;padding:10px;border:1px solid #8f8ea3;border-radius:8px;font-size:14px}
+#bsu-cf .cf-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+#bsu-cf table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
+#bsu-cf caption{text-align:left;font-size:14px;color:var(--muted);padding:8px 14px}
+#bsu-cf th,#bsu-cf td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+#bsu-cf thead th{background:var(--ink);color:#fff;font-size:16px;border-bottom:6px solid var(--c,var(--ink))}
+#bsu-cf tbody th{background:var(--soft);font-size:13px;width:140px;position:sticky;left:0;z-index:1}
+#bsu-cf thead td:first-child{position:sticky;left:0;z-index:2;background:var(--ink);border-bottom:6px solid var(--ink)}
+#bsu-cf table.cf-stack{min-width:0;table-layout:fixed}
+#bsu-cf table.cf-stack thead th{font-size:13px;line-height:1.3;padding:8px 6px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#bsu-cf table.cf-stack .cf-lab th{position:static;width:auto;background:var(--soft);font-size:12px;padding:6px 8px;text-transform:none}
+#bsu-cf table.cf-stack td{padding:8px 6px;font-size:14px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#bsu-cf table.cf-stack td .cf-btn{padding:6px 10px;min-height:40px;font-size:14px;white-space:normal}
+#bsu-cf td a{color:var(--ink);font-weight:700}
+#bsu-cf .cf-note{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:600px){
+  #bsu-cf .cf-search input{font-size:16px}
+  #bsu-cf .cf-bar{padding:8px 0}
+  #bsu-cf .cf-bar-actions{width:100%}
+  #bsu-cf .cf-bar-actions .cf-btn{flex:1 1 0;padding:9px 10px}
+  #bsu-cf .cf-hint{text-align:left}
+  #bsu-cf #cf-compare-panel{padding:12px}
+  #bsu-cf tbody th{width:96px;font-size:12px;padding:10px}
+  #bsu-cf td{padding:10px;font-size:14px}
+  #bsu-cf table{min-width:520px}
+}
+@media (prefers-reduced-motion:reduce){#bsu-cf *{transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){#bsu-cf .cf-card{border-top-width:6px}#bsu-cf .cf-save[aria-pressed="true"]{outline:3px solid}}
+</style>
+
+<div id="bsu-cf" lang="en-GB">
+  <div class="cf-head">
+    <h2>Find your postgraduate course</h2>
+    <p>Tell us what you're interested in and we'll match it to our postgraduate courses, even if you're not sure what they're called. Save the ones you like and compare them side by side.</p>
+  </div>
+
+  <div class="cf-search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label for="cf-q" class="cf-sr">Search postgraduate courses</label>
+    <input id="cf-q" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="cf-q-hint" placeholder="e.g. writing books for children, AI, SEND, film…">
+    <span id="cf-q-hint" class="cf-sr">Results update as you type.</span>
+  </div>
+
+  <div class="cf-chips" role="group" aria-labelledby="cf-try">
+    <span id="cf-try">Try:</span>
+    <button type="button" class="cf-chip" data-q="writing for children">Writing for children</button>
+    <button type="button" class="cf-chip" data-q="ai data">AI &amp; data</button>
+    <button type="button" class="cf-chip" data-q="special needs">SEND &amp; inclusion</button>
+    <button type="button" class="cf-chip" data-q="songwriting">Songwriting</button>
+    <button type="button" class="cf-chip" data-q="crime psychology">Crime &amp; psychology</button>
+    <button type="button" class="cf-chip" data-q="museums">Museums &amp; heritage</button>
+  </div>
+
+  <div class="cf-filters">
+    <label>Subject area<select id="cf-subject"><option value="">All subjects</option></select></label>
+    <button type="button" class="cf-btn ghost" id="cf-reset">Clear search and filters</button>
+  </div>
+
+  <div class="cf-key" id="cf-key" role="group" aria-label="Show one subject area"></div>
+
+  <div class="cf-bar" id="cf-bar">
+    <p class="cf-count" id="cf-count" aria-live="polite" aria-atomic="true"></p>
+    <div class="cf-bar-actions">
+      <button type="button" class="cf-btn" id="cf-compare" aria-disabled="true" aria-describedby="cf-hint"><span>Compare (<span id="cf-cmp-n">0</span>)</span></button>
+      <button type="button" class="cf-btn ghost" id="cf-open-list" aria-expanded="false" aria-controls="cf-list-panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" fill="#c0143c"/></svg>
+        <span>My shortlist (<span id="cf-saved-n">0</span>)</span>
+      </button>
+    </div>
+    <p class="cf-hint" id="cf-hint"></p>
+  </div>
+
+  <section class="cf-panel" id="cf-list-panel" hidden aria-labelledby="cf-list-h" tabindex="-1">
+    <h3 id="cf-list-h">My shortlist</h3>
+    <ul class="cf-list" id="cf-list"></ul>
+    <div class="cf-actions" id="cf-list-actions">
+      <button type="button" class="cf-btn" id="cf-compare-saved">Compare shortlist</button>
+      <a class="cf-btn ghost" id="cf-email" href="#">Email my shortlist</a>
+      <button type="button" class="cf-btn ghost" id="cf-copy">Copy share link</button>
+    </div>
+    <label class="cf-sr" for="cf-share">Share link</label>
+    <input class="cf-share" id="cf-share" type="text" readonly>
+    <p class="cf-note">Your shortlist is saved in this browser. Use "Email my shortlist" or "Copy share link" to see it on another device.</p>
+  </section>
+
+  <section class="cf-panel" id="cf-compare-panel" hidden aria-labelledby="cf-compare-h" tabindex="-1">
+    <h3 id="cf-compare-h">Compare courses</h3>
+    <div class="cf-tablewrap" id="cf-tablewrap" role="region" aria-label="Comparison table" tabindex="0"><table id="cf-table"></table></div>
+    <div class="cf-actions">
+      <button type="button" class="cf-btn ghost" id="cf-clear-cmp">Clear comparison</button>
+      <button type="button" class="cf-btn ghost" id="cf-close-compare">Close comparison</button>
+    </div>
+  </section>
+
+  <h3 class="cf-sr" id="cf-results-h">Courses</h3>
+  <ul class="cf-grid" id="cf-results" aria-labelledby="cf-results-h"></ul>
+
+  <p class="cf-note" id="cf-fee-note">UK fees are per year. Always check the course page for the latest details.</p>
+  <p class="cf-sr" id="cf-announce" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('bsu-cf');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  /* ------------------------------------------------------------
+     SETTINGS
+     coursesCsv / subjectsCsv: "Publish to web" CSV links for the
+     Courses and Subjects tabs of the Google Sheet. Leave as '' to
+     use only the built-in copy below.
+     ------------------------------------------------------------ */
+  var CONFIG = {"coursesCsv":"","subjectsCsv":"","feeNote":"UK fees are per year for 2027 entry. Always check the course page for the latest details."};
+
+  /* Built-in copy of the spreadsheet (Courses and Subjects tabs). */
+  var ROWS = [{"Show":"Yes","Sort order":"","Course ID":"pg-architecture","Award":"MArch","Title":"Architecture","Subject area":"Design","Location":"Locksbrook Campus, Bath","Description":"On this MArch course, you'll take the next steps towards a career in Architecture on this RIBA award-winning campus.","Course page link":"https://www.bathspa.ac.uk/courses/pg-architecture/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"march architect buildings riba design","Course page terms":"march, architecture, master of architecture, regenerative design, making and materiality, collaborative design, live projects, architectural design, arb accreditation, riba, built environment, construction, 3d printing, vr, climate, craft, ethical design, evidence-based design, socially engaged practice, environmentally engaged practice"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-artificial-intelligence","Award":"MSc","Title":"Artificial Intelligence","Subject area":"Computing","Location":"Newton Park, Bath","Description":"Master the skills needed for an exciting career in artificial intelligence. Bath Spa University's master's degree is both hands-on and industry-focused.","Course page link":"https://www.bathspa.ac.uk/courses/pg-artificial-intelligence/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"ai machine learning computing tech technology coding programming data","Course page terms":"artificial intelligence, machine learning, computer science, computational thinking, mathematical modelling, intelligent systems, software development, algorithm design, blockchain, cloud computing, parallel computing, gpu computing, ai ethics, data science, data analysis, python developer, ai developer, machine learning developer, data scientist, data analyst, business analyst, software engineer, software developer, database administrator, internet of things"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-arts-management","Award":"MA","Title":"Arts Management","Subject area":"Business","Location":"Newton Park, Bath","Description":"Gain professional experience in arts and cultural management, and develop your understanding of cultural policy and the creative economy.","Course page link":"https://www.bathspa.ac.uk/courses/pg-arts-management/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"arts culture festivals theatre galleries creative industries management","Course page terms":"arts management, cultural management, cultural policy, creative economy, creative industries, work-based learning, placement, managing arts and cultural events, entrepreneurship, managing people, governance, risk management, digital marketing, creative leadership, fundraising, audience development, community engagement, social inclusion, events and venue management, programming events, managing artists, arts funding, project evaluation, theatre, dance, music, fine art"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-business-and-management","Award":"MA","Title":"Business and Management","Subject area":"Business","Location":"Newton Park, Bath","Description":"Develop your career in business and management with a focus on creativity, innovation and entrepreneurship.","Course page link":"https://www.bathspa.ac.uk/courses/pg-business-and-management/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, Sept 2027 entry (£9,450 for Feb 2027)","Extra search words":"business management entrepreneurship startup innovation february january","Course page terms":"marketing management, financial and management accounting, entrepreneurship, managing people, governance, ethics, risk management, sustainability, international business management, strategic operations management, consultancy project, accounting, marketing, international business, business start-ups, general management, live briefs, innovation, business english, employability"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-childrens-publishing","Award":"MA","Title":"Children's Publishing","Subject area":"English, Writing and Publishing","Location":"Newton Park, Bath","Description":"Develop high-quality and innovative print and digital content in this industry-focused publishing course.","Course page link":"https://www.bathspa.ac.uk/courses/pg-childrens-publishing/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"children kids books publishing editing editor picture young","Course page terms":"children's publishing, publishing, print and digital publishing, picture books, story apps, young adult fiction, editorial, desk editing, sales and marketing, rights, contracts, illustration, design and layout, production, print management, audiobooks, podcasts, digital content development, commissioning, merchandising, brand management, audience research, market research, user experience, digital product development, project management, translation"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-commercial-music","Award":"MA","Title":"Commercial Music","Subject area":"Music and Sound","Location":"Newton Park, Bath","Description":"Our Commercial Music MA allows you to choose to specialise in one of three key areas: Songwriting, Music Production or Music Business.","Course page link":"https://www.bathspa.ac.uk/courses/pg-commercial-music/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"songs songwriting songwriter music production producer industry business band","Course page terms":"commercial music, music production, music business, songwriting, song culture and identity, professional collaboration, digital marketing, workstation song production, lyric writing, song form, toplines, music publishing, artist management, record label, sound design, studio recording, music technology, a&r, music promoter, studio producer, music manager, music agent, record company, music industry"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-computer-science","Award":"MSc","Title":"Computer Science (Conversion)","Subject area":"Computing","Location":"Newton Park, Bath","Description":"Open the door to exciting new career opportunities with a Computer Science conversion masters at Bath Spa University.","Course page link":"https://www.bathspa.ac.uk/courses/pg-computer-science/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"computing computers coding programming software developer tech technology career change conversion","Course page terms":"computer science, conversion masters, computational thinking, software development, software engineering, artificial intelligence, machine learning, python, typescript, r programming, data science, data analyst, data scientist, python developer, business analyst, database administrator, software developer, bcs accreditation, prototyping, algorithm design, internet of things, virtual reality, digital products"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-counselling-and-psychotherapy-practice","Award":"MA","Title":"Counselling and Psychotherapy Practice (Distance Learning)","Subject area":"Psychology and Social Sciences","Location":"Distance learning","Description":"Gain an academic qualification in Counselling and Psychotherapy Practice to complement your professional counselling/psychotherapy training.","Course page link":"https://www.bathspa.ac.uk/courses/pg-counselling-and-psychotherapy-practice/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"counselling counsellor therapy therapist psychotherapy mental health online","Course page terms":"counselling and psychotherapy practice, distance learning, counselling ethics and the law, reflecting on clinical practice, research and the professional, evidence-based practice, reflexivity, self-awareness, continued professional development, cpd, counsellor, psychotherapist, clinical placement, bacp, online tutorials, webinars"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-creative-writing","Award":"MA","Title":"Creative Writing","Subject area":"English, Writing and Publishing","Location":"Newton Park, Bath","Description":"A creative writing MA designed to help you write a novel, collection of poems, collection of stories or work of non-fiction.","Course page link":"https://www.bathspa.ac.uk/courses/pg-creative-writing/","Alternative link":"","UK fee (per year)":"£10,450","Fee details":"Full-time, 2027 entry","Extra search words":"novel fiction poetry poems stories author write writer books nonfiction","Course page terms":"creative writing, novel writing, poetry, short stories, literary non-fiction, manuscript development, publishing, literary agents, editors, workshops, prose workshop, poetry workshop, writing and gender, writing and the environment, the writer and place, the short story, narrative non-fiction, the love story, historical fiction, literary form, genre, book proposal, literary criticism, prose fiction, memoir, nature writing"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-cyber-security","Award":"MSc","Title":"Cyber Security","Subject area":"Computing","Location":"Newton Park, Bath","Description":"Learn how to make operational level decisions on cyber security that protect modern businesses.","Course page link":"https://www.bathspa.ac.uk/courses/pg-cyber-security/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"cyber security hacking computing tech technology business","Course page terms":"boot camp, attack and defence, critical national infrastructure, cyber warfare, cyber war, critical vulnerability analysis, law and regulation, systems of governance, operational resilience, risk assessment, cyber risk management, ncsc certification, malicious actors, career change, cyber security analyst, cyber security specialist, network intrusion analyst, intrusion detection, targeted attack specialist, security management, data protection officer, threat intelligence analyst, threat intelligence, it roles, upskilling, professional upskilling, management skills"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-cybersecurity-and-emerging-technologies","Award":"LLM","Title":"Cybersecurity and Emerging Technologies","Subject area":"Law","Location":"Newton Park, Bath","Description":"Position yourself at the forefront of legal innovation, helping to shape the future of law in an increasingly digital world.","Course page link":"https://www.bathspa.ac.uk/courses/pg-cybersecurity-and-emerging-technologies/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"law legal llm cyber security digital technology","Course page terms":"cybersecurity, emerging technologies, cybersecurity law, legal frameworks, technology regulation, data protection, privacy law, cybercrime, digital rights, surveillance, cyber warfare, digital governance, artificial intelligence, blockchain, internet of things, risk management, regulatory compliance, technology policy, data breaches, internships, legal advisor, policy analyst, data protection officer, compliance specialist, cybercrime investigator, legal consultant, cyber law"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-dance","Award":"MA","Title":"Dance","Subject area":"Performing Arts and Production","Location":"Newton Park, Bath","Description":"Join a community of artists on one of the UK's leading MA Dance courses.","Course page link":"https://www.bathspa.ac.uk/courses/pg-dance/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"dance dancer choreography performance performing arts","Course page terms":"choreography, live performance, screen-based dance, screendance, interdisciplinary performance, site-based performance, creative practice, professional practice, final major project, entrepreneurial skills, film, filmmaking, performance, choreographer, performer, dance teacher, community practitioner, dance technique, contemporary movement, study abroad"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-data-science","Award":"MSc","Title":"Data Science","Subject area":"Computing","Location":"Newton Park, Bath","Description":"Embark on the first steps of an exciting career in Data Science on this brand-new, hands-on conversion Master's course at Bath Spa University","Course page link":"https://www.bathspa.ac.uk/courses/pg-data-science/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"data analytics statistics ai computing tech technology conversion career change","Course page terms":"data scientist, analytics, analytical thinking, computational thinking, real-world problems, conversion, career change, industry methods, ai developer, machine learning developer, data analyst, python developer, statistical analyst, business intelligence analyst, business intelligence, bi analyst, database administrator, data architect, enterprise architect, it roles, management skills"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-design","Award":"MA","Title":"Design","Subject area":"Design","Location":"Locksbrook Campus, Bath","Description":"Develop genuine skill, understanding and confidence, and take your Design practice to a professional level.","Course page link":"https://www.bathspa.ac.uk/courses/pg-design/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"design designer creative product","Course page terms":"visual communication, graphics, textiles, illustration, applied arts, practice-led research, degree show, portfolio, workshops, fabrication, digital print, digital textiles, typography, branding, infographics, 3d design, digital design, graphic designer, illustrator, textile designer, art director, animator, picture editor, exhibition designer, multimedia artist, interior designer"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-design-graphics","Award":"MA","Title":"Design (Graphics)","Subject area":"Design","Location":"Locksbrook Campus, Bath","Description":"A practical Master's in Graphic Design taught at our purpose-built Art and Design campus.","Course page link":"https://www.bathspa.ac.uk/courses/pg-design-graphics/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"graphic graphics design typography branding","Course page terms":"graphic design, practice-led research, typography, branding, infographics, digital design, visual communication, illustration, photography, graphic designer, art director, visual communicator, picture editor, multimedia artist, animator, exhibition designer, picture researcher, portfolio, degree show"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-design-illustration","Award":"MA","Title":"Design (Illustration)","Subject area":"Design","Location":"Locksbrook Campus, Bath","Description":"Create your signature visual language with our Master's in Illustration.","Course page link":"https://www.bathspa.ac.uk/courses/pg-design-illustration/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"illustration illustrator drawing art","Course page terms":"illustration, practice-led research, portfolio, degree show, print facilities, illustrator, graphic designer, visual communicator, art director, animator, picture editor, typography, branding, infographics, digital design, exhibition design, visual language, drawing practice"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-design-textiles","Award":"MA","Title":"Design (Textiles)","Subject area":"Design","Location":"Locksbrook Campus, Bath","Description":"Reach your creative and professional potential with our practical Master's in Textile Design.","Course page link":"https://www.bathspa.ac.uk/courses/pg-design-textiles/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"textiles fashion fabric design","Course page terms":"textile design, practice-led research, digital textiles, knit, print and dye, silkscreen, digital print, degree show, exhibition, portfolio, textile designer, interior designer, fashion, art director, exhibition designer, multimedia artist"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-design-visual-communication","Award":"MA","Title":"Design (Visual Communication)","Subject area":"Design","Location":"Locksbrook Campus, Bath","Description":"A practical course for specialist photographers, designers and illustrators.","Course page link":"https://www.bathspa.ac.uk/courses/pg-design-visual-communication/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"visual communication photography photographer design illustration","Course page terms":"visual communication, graphic design, illustration, photography, practice-led research, degree show, portfolio, typography, branding, infographics, digital design, illustrator, graphic designer, visual communicator, art director, picture editor, animator, multimedia artist, picture researcher, photographer"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-education-early-childhood-studies","Award":"MA","Title":"Education (Early Childhood Studies)","Subject area":"Education and Teaching","Location":"Newton Park, Bath","Description":"Study early childhood education in depth, drawing on ethical, cultural and social perspectives.","Course page link":"https://www.bathspa.ac.uk/courses/pg-education-early-childhood-studies/","Alternative link":"","UK fee (per year)":"","Fee details":"Not listed on course page","Extra search words":"early years childhood children education teaching nursery","Course page terms":"constructions of childhood, birth to eight, early years, early childhood education culture and society, perspectives on play, policy, practice, theory, ethical perspectives, cultural perspectives, social perspectives"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-educational-leadership-teach-first","Award":"MA","Title":"Educational Leadership (Teach First)","Subject area":"Education and Teaching","Location":"Distance learning","Description":"Build on the leadership skills you gained in your Teach First training to earn a full Master's degree.","Course page link":"https://www.bathspa.ac.uk/courses/pg-educational-leadership-teach-first/","Alternative link":"","UK fee (per year)":"£3,310","Fee details":"Part-time only, 2027 entry","Extra search words":"teach first teacher teaching leadership school education online","Course page terms":"teach first, pgce, pgde, top-up, leadership development, applied research project, work-based action enquiry, research skills, evening sessions, online, educational inequality, teach first masters, pgce top-up, pgde top-up, effective leader, school leader, middle leader, improving outcomes, children and young people, teacher leadership, career progression"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-education-leadership-and-management","Award":"MA","Title":"Educational Leadership and Management (online)","Subject area":"Education and Teaching","Location":"Distance learning","Description":"Develop leadership and coaching skills to bring about change in your setting on this flexible online course.","Course page link":"https://www.bathspa.ac.uk/courses/pg-education-leadership-and-management/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"school leadership headteacher teacher teaching coaching education online management","Course page terms":"educational leadership, management, online masters, creative leadership, coaching, mentoring, educational reform, practice-based inquiry, ethical leadership, school leadership, leadership styles, school culture, change management, senior leadership, middle leadership, headteacher, distance learning, part-time study, social justice, educational research"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-film-and-television-business-and-distribution","Award":"MA","Title":"Film and Television (Business and Distribution)","Subject area":"Business","Location":"Newton Park, Bath","Description":"This unique BSU course will prepare you for an exciting career in film and television distribution.","Course page link":"https://www.bathspa.ac.uk/courses/pg-film-and-television-business-and-distribution/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"film tv television movies screen distribution business media","Course page terms":"film and tv business, distribution, distribution models, streaming platforms, theatrical releases, film finance, international business, marketing communications, digital marketing, market research, commissioning, project development, ip, copyright law, studios and networks, rights negotiation, pitching, packaging, revenue, strategic management, digital business development, entertainment business, creative industries"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-film-and-television-production-management","Award":"MA","Title":"Film and Television (Production Management)","Subject area":"Business","Location":"Newton Park, Bath","Description":"Prepare for an exciting career in film and television production management on this unique new Masters course at BSU.","Course page link":"https://www.bathspa.ac.uk/courses/pg-film-and-television-production-management/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"film tv television movies screen production producer media","Course page terms":"production management, project management, sustainable production, budgeting, scheduling, location scouting, contracts, contract negotiation, insurance, risk management, low budget productions, green shooting, cast and crew, international filming, operations management, television studios, video streaming, film production, creative industries"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-fine-art","Award":"MA","Title":"Fine Art","Subject area":"Art","Location":"Locksbrook Campus, Bath","Description":"A studio based course taught by practising artists and supported by excellent facilities.","Course page link":"https://www.bathspa.ac.uk/courses/pg-fine-art/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"art artist studio sculpture exhibition visual","Course page terms":"studio practice, painting, sculpture, live art, photography, ceramics, interdisciplinary, material-led practice, experimentation, professional practice, exhibition, degree show, curatorial practice, textiles, portfolio, studio critiques, digital print, moving image, collaboration, professional artist, artist, designer, studio design, freelance design, retail and display management, visual merchandising, curating, curator, art criticism, art critic, arts administration, museum work, gallery work, museums, galleries, education, art teacher, group studios, exhibition spaces, phd research"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-fine-art-ceramics","Award":"MA","Title":"Fine Art (Ceramics)","Subject area":"Art","Location":"Locksbrook Campus, Bath","Description":"Our MA Ceramics pathway in Fine Art develops your skills and knowledge through a mix of material investigation, theory and research.","Course page link":"https://www.bathspa.ac.uk/courses/pg-fine-art-ceramics/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"ceramics pottery clay art artist","Course page terms":"ceramics, material investigation, material-led practice, interdisciplinary practice, experimentation, professional practice, degree show, exhibition, studio practice, ceramicist, artist, curator, curatorial practice, sculpture, british ceramics biennial, ceramic art london, professional artist, designer, studio design, freelance design, retail and display management, visual merchandising, curating, art criticism, art critic, arts administration, museum work, gallery work, museums, galleries, education, art teacher, group studios, exhibition spaces, phd research"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-fine-art-painting","Award":"MA","Title":"Fine Art (Painting)","Subject area":"Art","Location":"Locksbrook Campus, Bath","Description":"A studio based course taught by practising artists and supported by excellent facilities.","Course page link":"https://www.bathspa.ac.uk/courses/pg-fine-art-painting/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"painting painter art artist studio","Course page terms":"contemporary painting, painting practice, one-to-one tutorials, studio, seminars, workshops, visiting speakers, curators, experimentation, independent inquiry, professional artist, artist, designer, studio design, freelance design, retail and display management, visual merchandising, curating, curator, art criticism, art critic, arts administration, museum work, gallery work, museums, galleries, education, art teacher, group studios, exhibition spaces, phd research"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-fine-art-photography","Award":"MA","Title":"Fine Art (Photography)","Subject area":"Art","Location":"Locksbrook Campus, Bath","Description":"Study a range of approaches to photography and lens-based media in a fine art environment.","Course page link":"https://www.bathspa.ac.uk/courses/pg-fine-art-photography/","Alternative link":"","UK fee (per year)":"£10,985","Fee details":"Full-time, 2027 entry","Extra search words":"photography photographer camera lens art artist","Course page terms":"lens-based media, darkroom, lighting, photographers, studio, workshops, painters, sculptors, curators, designers, professional artist, artist, designer, studio design, freelance design, retail and display management, visual merchandising, curating, curator, art criticism, art critic, arts administration, museum work, gallery work, museums, galleries, education, art teacher, group studios, exhibition spaces, phd research, artist identity, promoting your work, exhibiting work, professional exhibition, theory, research, historical practice, contemporary practice, photographic artist"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-heritage-management","Award":"MA","Title":"Heritage Management","Subject area":"History","Location":"Newton Park, Bath","Description":"Combine placements and projects with robust conceptual thinking through this dynamic MA course.","Course page link":"https://www.bathspa.ac.uk/courses/pg-heritage-management/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"heritage museum museums history historic conservation tourism","Course page terms":"heritage studies, cultural heritage, heritage sites, museums, archives, archaeological sites, interpreting the country house, global heritage, contextualising heritage, heritage project, placement, heritage policy, public funding, collections management, exhibition planning, community engagement, outreach, fundraising, marketing, events planning, visitor services, education and learning, social enterprise, voluntary sector, world heritage sites, field trips, international exchange"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-inclusive-education-and-send","Award":"MA","Title":"Inclusive Education and SEND","Subject area":"Education and Teaching","Location":"Newton Park, Bath","Description":"Become an expert in vulnerable learners and inclusion at a time of significant educational reform.","Course page link":"https://www.bathspa.ac.uk/courses/pg-inclusive-education-and-send/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"send special needs inclusion inclusive teaching teacher education","Course page terms":"inclusive education, send, sen, special educational needs, vulnerable learners, senco, specific learning difficulties, dyslexia, spld, autism spectrum, inclusion, educational reform, education policy, barriers to inclusion, research methods, reflective practice, programme leadership, philosophy of education, legislation, learner outcomes"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-international-commercial-law","Award":"LLM","Title":"International Commercial Law","Subject area":"Law","Location":"Newton Park, Bath","Description":"Prepare to excel in the fast-paced world of international commerce and law with this comprehensive and forward-thinking Master's degree.","Course page link":"https://www.bathspa.ac.uk/courses/pg-international-commercial-law/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"law legal llm commercial business international lawyer","Course page terms":"international trade law, wto law, tariffs, ai law, international contracts, arbitration, dispute resolution, mediation, moot court, corporate law, mergers and acquisitions, corporate governance, intellectual property law, trade regulations, cisg, uncitral, legal research, drafting and negotiation, contract negotiation, legal writing, oral advocacy, regulatory compliance, corporate counsel, compliance officer, legal consultant, policy advisor, arbitration specialist"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-investigative-forensic-psychology","Award":"MSc","Title":"Investigative Forensic Psychology","Subject area":"Psychology and Social Sciences","Location":"Newton Park, Bath","Description":"Enhance your problem-solving skills through a combination of practical scenarios and academic learning on this exciting new Masters in Investigative Forensic Psychology.","Course page link":"https://www.bathspa.ac.uk/courses/pg-investigative-forensic-psychology/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"psychology forensic crime criminal criminology police investigation detective","Course page terms":"criminal behaviour analysis, serious crime investigation, criminal justice, forensic psychology, criminology, forensic science, offender rehabilitation, victim support, psychological theory, research methods, case formulation, policy briefs, spss, nvivo, qualtrics, psychopy, eye-tracking, psychometric testing, neuropsychology, law enforcement, legal consulting, policy-making, crime prevention, social services, intelligence organisations, community corrections"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-leadership","Award":"MBA","Title":"Leadership","Subject area":"Business","Location":"Newton Park, Bath","Description":"Our MBA in leadership and management offers flexible work-based learning to advance your career in senior and strategic business roles.","Course page link":"https://www.bathspa.ac.uk/courses/pg-leadership/","Alternative link":"","UK fee (per year)":"£11,935","Fee details":"Full-time, 2027 entry","Extra search words":"mba leadership management business manager","Course page terms":"mba, leadership, management, strategic management, leading change and innovation, governance, risk management, strategic marketing management, corporate financial management, project management, leading managing and developing people, leadership project, chartered management institute, cmi, level 7 diploma, executive leadership, senior management, strategic leadership, work-based learning, consultancy project, change management, innovation, globalisation, c-suite"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-marketing-and-brand-management","Award":"MA","Title":"Marketing and Brand Management","Subject area":"Business","Location":"Newton Park, Bath","Description":"Expand your practical, theoretical and professional experience with our Master's in Marketing and Brand Management.","Course page link":"https://www.bathspa.ac.uk/courses/pg-marketing-and-brand-management/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"marketing brand branding advertising social media business","Course page terms":"strategic brand management, digital marketing, marketing analytics, work-based placement, marketing communications, entrepreneurship, fashion marketing, sustainability, international business management, customer behaviour, consumer, data, social responsibility, digital marketing institute, dmi, marketing careers, brand management careers, marketing employment, all sectors, business organisations"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-business-administration-london","Award":"MBA","Title":"MBA","Subject area":"Business","Location":"Bath Spa University London (Hackney)","Description":"Become an effective and ethical manager with our MBA at Bath Spa University London.","Course page link":"https://www.bathspa.ac.uk/courses/pg-business-administration-london/","Alternative link":"","UK fee (per year)":"£11,935","Fee details":"Full-time, Sept 2027 entry (£11,370 for Feb 2027)","Extra search words":"mba business administration management london february january","Course page terms":"corporate communications, managing people, strategic marketing, analytics, managing careers, professional development, financial decision making, sustainability, governance, strategy, entrepreneurship, capstone project, change management, consultancy project, ethical leadership, diversity management, data analysis, business strategy, project management, management consulting, marketing, finance, human resources, operations, chartered management institute, cmi, leadership"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-nature-and-travel-writing","Award":"MA","Title":"Nature and Travel Writing","Subject area":"English, Writing and Publishing","Location":"Low residency","Description":"For any creative writer inspired by places, people and wildlife, who wants to be published.","Course page link":"https://www.bathspa.ac.uk/courses/pg-nature-and-travel-writing/","Alternative link":"","UK fee (per year)":"£10,450","Fee details":"Part-time only, 2027 entry","Extra search words":"nature travel writing writer wildlife environment places","Course page terms":"nature writing, travel writing, natural world, other cultures, power of place, books, articles, creative non-fiction, evening sessions, residential, authors, editors, journalism, wildlife, environment, professional writer, published writer, newspapers, magazines, websites, freelance writer, journalist"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-pgcert-neurodiversity","Award":"PGCert","Title":"Neurodiversity","Subject area":"Education and Teaching","Location":"Distance learning","Description":"Become a leader in Neurodiversity at your workplace with this online, part time, PGCert course.","Course page link":"https://www.bathspa.ac.uk/courses/pg-pgcert-neurodiversity/","Alternative link":"","UK fee (per year)":"£3,310","Fee details":"Part-time only, 2027 entry","Extra search words":"neurodiversity autism adhd dyslexia inclusion workplace pgcert online","Course page terms":"neurodiversity, neuroaffirmative practice, critical autism studies, neurodivergent learners, neurodivergence, autism, adhd, dyslexia, dyscalculia, dld, dcd, dyspraxia, social justice, legal frameworks, education policy, workplace rights, disability rights, individualised support, cpd training, training materials, inclusive education, inclusive workplace, professional development"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-senco","Award":"PGCert","Title":"PGCert Professional Education (SENCO)","Subject area":"Education and Teaching","Location":"Distance learning","Description":"Postgraduate training in special educational needs coordination.","Course page link":"https://www.bathspa.ac.uk/courses/pg-senco/","Alternative link":"","UK fee (per year)":"£1,155","Fee details":"Part-time only, Sept 2027 entry","Extra search words":"senco send special needs coordinator teacher teaching school pgcert online","Course page terms":"senco, special educational needs coordination, send, inclusion, npq, national professional qualification, critical reflection, reflective practice, pupil voice, parent engagement, leadership in education, school leadership, data management, ofsted, inclusive education, send practice, strategic leadership"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-professional-practice-in-education","Award":"MA","Title":"Professional Practice in Education","Subject area":"Education and Teaching","Location":"Newton Park, Bath","Description":"Gain an in-depth understanding of your current area of professional practice with our flexible MA. Designed for busy schedules, this course is suitable for working professionals.","Course page link":"https://www.bathspa.ac.uk/courses/pg-professional-practice-in-education/","Alternative link":"","UK fee (per year)":"£9,920","Fee details":"Full-time, 2027 entry","Extra search words":"teacher teaching education professional practice school","Course page terms":"professional practice, work based action enquiry, action research, literature review, independent study, education and society, inclusive education, sen and inclusion, autism spectrum, creative leadership, educational leadership, play and creativity, critical thinking, reflective practice, educational management, phd progression, early career teachers"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-professional-practice-in-he","Award":"MA","Title":"Professional Practice in Higher Education","Subject area":"Education and Teaching","Location":"Newton Park, Bath","Description":"A programme to help staff and research students address the key challenges of working in higher education.","Course page link":"https://www.bathspa.ac.uk/courses/pg-professional-practice-in-he/","Alternative link":"","UK fee (per year)":"£4,960","Fee details":"Part-time only, 2027 entry","Extra search words":"higher education university lecturer teaching academic","Course page terms":"higher education, advance he, hea fellowship, fhea, cpd, continuing professional development, academic practice, lecturer, research students, university teaching, academic staff, professional staff, university staff, teaching in higher education, supporting students, managing students, professional development, promotion, new appointments, academic credit, prior learning, pgche, pgcert higher education, fellowship, pro-space, recognition, university lecturer"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-scriptwriting","Award":"MA","Title":"Scriptwriting","Subject area":"English, Writing and Publishing","Location":"Newton Park, Bath","Description":"A collaborative, practical course designed to produce versatile, professional writers and compelling scripts.","Course page link":"https://www.bathspa.ac.uk/courses/pg-scriptwriting/","Alternative link":"","UK fee (per year)":"£10,450","Fee details":"Full-time, 2027 entry","Extra search words":"scripts screenwriting screenplay film tv television theatre radio writing writer","Course page terms":"theatre, radio, film, television, screenwriting, playwriting, workshops, recording equipment, television studios, acting, directing, filmmaking, oldfield park, script editor, story editor, broadcasting, researcher, location manager, publicity manager, literary agent, scriptwriter, screenwriter, independent film, independent theatre, regional theatres, film festivals, writing for all major media"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-sound-design","Award":"MA","Title":"Sound Design","Subject area":"Music and Sound","Location":"Newton Park, Bath","Description":"Develop a range of sound design skills, industry-standard experience, and a high-quality portfolio that showcases everything you've learned on our MA Sound Design course","Course page link":"https://www.bathspa.ac.uk/courses/pg-sound-design/","Alternative link":"","UK fee (per year)":"£10,190","Fee details":"Full-time, 2027 entry","Extra search words":"sound audio design games film music production studio","Course page terms":"sound skills, practice and research, creative portfolio, advanced audio workflows, major project, immersive audio, storytelling with sound, spatial audio, audio post production, field recording, film sound, game audio, sound designer, sound design for film, sound design for tv, documentaries, animation, games, theatre sound, post production, sound art, installations, composition, composer, software development, teaching, phd research, portfolio"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-specific-learning-difficulties-dyslexia","Award":"MA","Title":"Specific Learning Difficulties / Dyslexia","Subject area":"Education and Teaching","Location":"Newton Park, Bath","Description":"Gain specialist skills while you work. We've designed this BDA-accredited MA SpLD / Dyslexia to fit around you.","Course page link":"https://www.bathspa.ac.uk/courses/pg-specific-learning-difficulties-dyslexia/","Alternative link":"","UK fee (per year)":"£4,000","Fee details":"Part-time only, entry year not stated","Extra search words":"dyslexia spld send special needs teaching teacher bda","Course page terms":"dyslexia teacher, dyslexia assessor, literacy spld specialist teacher, ambda, assessment practising certificate, sasc accreditation, bda, assessment methodology, formal assessment, identifying learners, supporting learners, specialist teaching, neurodivergent learners, inclusion, special educational needs, teaching assistant, school-based support, patoss, dyslexia guild, dyslexia research"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-cert-specific-learning-difficulties-dyslexia","Award":"PGCert","Title":"Specific Learning Difficulties / Dyslexia","Subject area":"Education and Teaching","Location":"Newton Park, Bath","Description":"Gain specialist skills while you work. We've designed this BDA-accredited PGCert SpLD / Dyslexia to fit around you.","Course page link":"https://www.bathspa.ac.uk/courses/pg-cert-specific-learning-difficulties-dyslexia/","Alternative link":"","UK fee (per year)":"£4,000","Fee details":"Part-time only, 2027 entry","Extra search words":"dyslexia spld send special needs teaching teacher bda pgcert","Course page terms":"sasc accreditation, bda accreditation, literacy spld specialist teacher, approved teacher status, approved practitioner status, identifying learners, supporting learners, dyslexia assessment, neurodivergent learners, inclusion, specialist teaching, classroom support, teaching assistant, school-aged learners, patoss, dyslexia guild, tutoring"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-waldorf-education-and-creative-pedagogies","Award":"PGDip","Title":"Waldorf Education and Creative Pedagogies (Low Residency)","Subject area":"Education and Teaching","Location":"Distance learning","Description":"Expand your career horizons and nurture your passion for creativity in education. If you have a teaching qualification, this 'top up' course has been designed with you in mind.","Course page link":"https://www.bathspa.ac.uk/courses/pg-waldorf-education-and-creative-pedagogies/","Alternative link":"","UK fee (per year)":"£4,857","Fee details":"Part-time only, entry year not stated","Extra search words":"waldorf steiner teaching teacher creative education","Course page terms":"steiner, steiner academy hereford, waldorf learning foundation, creative curriculum design, anthropology of childhood, creative teaching, teaching for creativity, waldorf teacher standards, residential weekends, pgdip, waldorf teacher, steiner teacher, waldorf education professional, qualified waldorf teacher, facilitating creativity, creativity in education, professional practice portfolio, waldorf teaching standards, employability"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-writing-for-young-people","Award":"MA","Title":"Writing for Young People","Subject area":"English, Writing and Publishing","Location":"Newton Park, Bath","Description":"A specialist creative writing MA for writers for children and young adults taught by published authors.","Course page link":"https://www.bathspa.ac.uk/courses/pg-writing-for-young-people/","Alternative link":"","UK fee (per year)":"£10,450","Fee details":"Full-time, 2027 entry","Extra search words":"children kids teen ya young adult books writing writer author fiction","Course page terms":"children's literature, young adult fiction, middle grade, picture books, chapter books, verse novels, narrative non-fiction, graphic novels, manuscript development, novel writing, workshops, children's publishing, literary agents, submission practice, editing, revision, anthology, children's author, editor, publicist, bookselling"},
+    {"Show":"Yes","Sort order":"","Course ID":"pg-writing-for-young-people-online","Award":"MA","Title":"Writing for Young People (Online)","Subject area":"English, Writing and Publishing","Location":"Distance learning","Description":"A specialist creative writing MA for writers for children and young adults taught online by published authors.","Course page link":"https://www.bathspa.ac.uk/courses/pg-writing-for-young-people-online/","Alternative link":"","UK fee (per year)":"£5,225","Fee details":"Part-time only, entry year not stated","Extra search words":"children kids teen ya young adult books writing writer author fiction online","Course page terms":"children's literature, young adult fiction, middle grade, picture books, chapter books, verse novels, narrative non-fiction, graphic novels, manuscript development, novel writing, workshops, children's publishing, literary agents, submission practice, editing, revision, anthology, children's author, editor, publicist, bookselling"}];
+  var SUBJECT_ROWS = [{"Subject area":"Art","Colour (hex)":"#C0143C","Subject page link":""},{"Subject area":"Business","Colour (hex)":"#20505F","Subject page link":""},{"Subject area":"Computing","Colour (hex)":"#0098CD","Subject page link":""},{"Subject area":"Design","Colour (hex)":"#CF0360","Subject page link":""},{"Subject area":"Education and Teaching","Colour (hex)":"#00AD68","Subject page link":""},{"Subject area":"English, Writing and Publishing","Colour (hex)":"#7A428D","Subject page link":""},{"Subject area":"History","Colour (hex)":"#7A428D","Subject page link":""},{"Subject area":"Law","Colour (hex)":"#6D5E51","Subject page link":""},{"Subject area":"Music and Sound","Colour (hex)":"#7F2347","Subject page link":""},{"Subject area":"Performing Arts and Production","Colour (hex)":"#7F2347","Subject page link":""},{"Subject area":"Psychology and Social Sciences","Colour (hex)":"#C79316","Subject page link":""}];
+
+  /* Words people use -> words in our course data */
+  var SYNONYMS = {
+    teach:['teaching','education'], teacher:['teaching','education'], teaching:['education'], school:['teaching','education'],
+    children:['young','kids','childhood'], child:['children'], kids:['children'], teens:['teen','young'], teenagers:['teen','young'],
+    ai:['artificial','intelligence'], coding:['programming','computing'], code:['coding','programming'], it:['computing','technology'],
+    hacking:['cyber'], security:['cyber'], lawyer:['law','legal'], solicitor:['law','legal'], legal:['law'],
+    tv:['television'], movie:['film'], movies:['film'], screen:['film','scriptwriting'], screenwriting:['scriptwriting'],
+    autism:['neurodiversity'], adhd:['neurodiversity'], sen:['send','special'], special:['send'], needs:['send'],
+    manager:['management'], marketing:['brand'], brand:['marketing'], online:['online','distance'],
+    photo:['photography'], photos:['photography'], pottery:['ceramics'], fashion:['textiles'], graphic:['graphics'],
+    history:['heritage'], dancer:['dance'], choreography:['dance'],
+    animation:['animator'], animator:['animation'], journalist:['journalism'], journalism:['journalist'],
+    photographer:['photography'], producer:['production'], composer:['composition'], designer:['design'],
+    gallery:['galleries'], galleries:['gallery'],
+    book:['books'], novel:['fiction','writing'], write:['writing'], writing:['writer'], poems:['poetry'],
+    song:['songwriting','songs'], songs:['songwriting'], lyrics:['songwriting'], music:['music','sound'], production:['producer'],
+    audio:['sound'], tech:['technology','production'], computer:['computing','computer'], computers:['computing','computer'],
+    psych:['psychology'], crime:['forensic','criminal'], police:['forensic','investigation'], detective:['investigation','forensic'],
+    therapy:['counselling','psychotherapy'], counseling:['counselling'], mental:['counselling','wellbeing'],
+    museum:['heritage','museums'], museums:['heritage'], past:['heritage','history'], art:['art','fine'], paint:['painting'],
+    edit:['editing','publishing'], editor:['publishing','editing'], magazine:['publishing','magazines']
+  };
+  var STOP = 'a an and the of for in on to with i im want like something about course courses do study be my me or some ma msc masters degree postgraduate pg into work job career get'.split(' ');
+  var FALLBACK_COLOURS = ['#20505F', '#7F2347', '#0098CD', '#00AD68', '#C0143C', '#6D5E51', '#C79316', '#CF0360', '#7A428D'];
+  var MAX_COMPARE = 3, KEY = 'bsuCourseFinder.v1';
+
+  var COURSES = [], byId = {}, VOCAB = {}, state = { saved: [], compare: [] };
+  // When shown inside an iframe, course links open in the main window, not inside the frame
+  var FRAMED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  // Course links open in the same browser tab, replacing the whole page (even if the page shows this in a frame),
+  // or in a new tab if the builder says so
+  var NEWTAB = CONFIG.linkTarget === 'new';
+  var TARGET = NEWTAB ? ' target="_blank" rel="noopener"' : ' target="_top"';
+  var NEWTAB_SR = NEWTAB ? ' (opens in a new tab)' : '';
+  var SHOW_LOCATION = CONFIG.showLocation !== false, SHOW_FEE = CONFIG.showFee !== false;
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]; }); }
+  function announce(msg) { var a = $('cf-announce'); a.textContent = ''; setTimeout(function () { a.textContent = msg; }, 40); }
+  function slug(s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function hexOk(h) { h = String(h || '').trim(); if (h && h[0] !== '#') h = '#' + h; return /^#[0-9a-f]{6}$/i.test(h) ? h.toUpperCase() : ''; }
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  function tint(hex) { return 'rgb(' + rgb(hex).map(function (v) { return Math.round(v * 0.1 + 255 * 0.9); }).join(',') + ')'; }
+  function lum(c) { return c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function readable(hex) { // darken a brand colour until small text passes WCAG AA (4.5:1) on white and on its tint
+    var c = rgb(hex);
+    for (var i = 0; i < 25 && (0.94 + 0.05) / (lum(c) + 0.05) < 4.6; i++) c = c.map(function (v) { return Math.round(v * 0.9); });
+    return 'rgb(' + c.join(',') + ')';
+  }
+  var heart = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+
+  /* ---------- spreadsheet rows -> courses ---------- */
+  function getter(row) {
+    var map = {};
+    Object.keys(row).forEach(function (k) { map[k.toLowerCase().replace(/[^a-z]/g, '')] = row[k]; });
+    return function () {
+      for (var i = 0; i < arguments.length; i++) { var v = map[arguments[i]]; if (v != null && String(v).trim() !== '') return String(v).trim(); }
+      return '';
+    };
+  }
+  function normalise(rows, subjectRows) {
+    var colours = {}, order = [], pages = {};
+    (subjectRows || []).forEach(function (r) {
+      var g = getter(r), name = g('subjectarea', 'subject', 'name'), hex = hexOk(g('colourhex', 'colour', 'color', 'hex'));
+      var page = g('subjectpagelink', 'subjectpage', 'pagelink');
+      if (name) { colours[name.toLowerCase()] = hex; order.push(name); if (/^https?:\/\//i.test(page)) pages[name.toLowerCase()] = page; }
+    });
+    var out = [], seen = {}, nextColour = 0;
+    (rows || []).forEach(function (r) {
+      var g = getter(r);
+      var show = g('show', 'visible', 'live');
+      if (/^(no|n|false|0|hide|hidden|off)$/i.test(show)) return;
+      var name = g('title', 'coursetitle', 'course');
+      if (!name) return;
+      var award = g('award', 'qualification', 'awardtype'), title = name;
+      if (CONFIG.showAward !== false && award && name.toLowerCase().indexOf(award.toLowerCase() + ' ') !== 0 && name.toLowerCase() !== award.toLowerCase()) title = award + ' ' + name;
+      var url = g('coursepagelink', 'coursepage', 'link', 'url');
+      var id = slug(g('courseid', 'id') || (url.match(/\/([^\/?#]+)\/?(?:[?#].*)?$/) || [])[1] || title);
+      while (seen[id]) id += '-2';
+      seen[id] = 1;
+      var subject = g('subjectarea', 'subject') || 'Other';
+      var key = subject.toLowerCase();
+      if (!colours[key]) { colours[key] = FALLBACK_COLOURS[nextColour++ % FALLBACK_COLOURS.length]; order.push(subject); }
+      var feeBasis = g('feedetails', 'feebasis');
+      var toSubject = CONFIG.linkTo === 'subject' && pages[key];
+      var alt = g('alternativelink', 'altlink', 'alternativeurl'), toAlt = CONFIG.linkTo === 'alt' && /^https?:\/\//i.test(alt);
+      out.push({ link: toSubject ? pages[key] : toAlt ? alt : url, linkIsSubject: !!toSubject,
+        id: id, title: title, name: name, award: award, order: parseFloat(g('sortorder', 'order', 'sort')), subject: subject, colour: colours[key],
+        location: g('location', 'campus'), summary: g('description', 'summary'), url: url,
+        fee: g('ukfeeperyear', 'ukfee', 'fee') || 'See course page', feeBasis: feeBasis,
+        partTimeOnly: /part-?time only/i.test(feeBasis),
+        tags: g('extrasearchwords', 'searchwords', 'tags'), kw: g('coursepageterms', 'pageterms', 'keywords', 'careers')
+      });
+    });
+    return { courses: out, subjectOrder: order };
+  }
+
+  /* ---------- CSV (for the live Google Sheet) ---------- */
+  function parseCSV(text) {
+    var rows = [], row = [], cell = '', q = false, i, ch;
+    text = String(text).replace(/^﻿/, '');
+    for (i = 0; i < text.length; i++) {
+      ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    var head = rows.shift() || [];
+    return rows.filter(function (r) { return r.join('').trim() !== ''; }).map(function (r) {
+      var o = {}; head.forEach(function (h, j) { o[h] = r[j] == null ? '' : r[j]; }); return o;
+    });
+  }
+  function fetchText(url) {
+    var timer, ctrl = window.AbortController ? new AbortController() : null;
+    var p = fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+    var t = new Promise(function (_, rej) { timer = setTimeout(function () { if (ctrl) ctrl.abort(); rej(new Error('timeout')); }, 8000); });
+    return Promise.race([p, t]).then(function (x) { clearTimeout(timer); return x; });
+  }
+
+  /* ---------- storage and share links ---------- */
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); state.saved = s.saved || []; state.compare = (s.compare || []).slice(0, MAX_COMPARE); } catch (e) {} }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function readParams() {
+    try {
+      var p = new URLSearchParams(location.search);
+      var s = (p.get('bsu-saved') || '').split(',').filter(Boolean);
+      var c = (p.get('bsu-compare') || '').split(',').filter(Boolean);
+      s.forEach(function (id) { if (state.saved.indexOf(id) < 0) state.saved.push(id); });
+      if (c.length) state.compare = c.slice(0, MAX_COMPARE);
+      return c.length > 1;
+    } catch (e) { return false; }
+  }
+  function shareUrl() {
+    var base = location.href.split('#')[0];
+    try { var u = new URL(base); u.searchParams.set('bsu-saved', savedList().map(function (c) { return c.id; }).join(',')); return u.toString(); }
+    catch (e) { return base; }
+  }
+  function savedList() { return state.saved.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id]; }); }
+  function compareList() { return state.compare.filter(function (id) { return byId[id]; }); }
+
+  /* ---------- search ---------- */
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i], best = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function words(s) { return String(s || '').toLowerCase().match(/[a-z]+/g) || []; }
+  function tokens(q) { return words(q).filter(function (t) { return t.length > 1 && STOP.indexOf(t) < 0; }); }
+  function hasWord(list, w) {
+    for (var i = 0; i < list.length; i++) if (list[i] === w || (w.length >= 4 && list[i].indexOf(w) === 0)) return true;
+    return false;
+  }
+  function index(c) {
+    c._tw = words(c.title);
+    c._gw = words(c.tags + ' ' + c.subject + ' ' + c.location);
+    c._kwp = String(c.kw || '').toLowerCase().split(/\s*[,;\n]\s*/).filter(Boolean);
+    c._kwn = c._kwp.map(function (p) { return words(p).filter(function (x) { return STOP.indexOf(x) < 0; }).join(' '); });
+    c._kw = words(c.kw);
+    c._words = c._tw.concat(c._gw, words(c.summary), c._kw);
+    c._t = tint(c.colour); c._k = readable(c.colour);
+  }
+  function phraseFor(c, w) {
+    for (var i = 0; i < c._kwp.length; i++) if (hasWord(words(c._kwp[i]), w)) return c._kwp[i];
+    return '';
+  }
+  function scoreCourse(c, toks) {
+    var total = 0; c._why = []; c._hits = 0;
+    toks.forEach(function (t) {
+      var terms = [t].concat(SYNONYMS[t] || []);
+      if (t.length > 4 && t.slice(-1) === 's') terms.push(t.slice(0, -1));
+      var s = 0;
+      terms.forEach(function (w, i) {
+        var weight = i === 0 ? 1 : 0.8;
+        if (hasWord(c._tw, w)) s = Math.max(s, 14 * weight);
+        else if (hasWord(c._gw, w)) s = Math.max(s, 6 * weight);
+        else if (hasWord(c._kw, w)) {
+          if (4 * weight > s) { s = 4 * weight; var ph = phraseFor(c, w); if (ph && c._why.indexOf(ph) < 0) c._why.push(ph); }
+        } else if (hasWord(c._words, w)) s = Math.max(s, 3 * weight);
+      });
+      if (!s && t.length >= 4 && !VOCAB[t]) { // typo tolerance, only for words we don't know
+        var max = t.length >= 7 ? 2 : 1, k;
+        for (k = 0; k < c._tw.length; k++) if (c._tw[k].length >= 4 && lev(t, c._tw[k], max) <= max) { s = 6; break; }
+        if (!s) for (k = 0; k < c._words.length; k++) if (c._words[k].length >= 4 && lev(t, c._words[k], max) <= max) { s = 2; break; }
+      }
+      if (s) c._hits++;
+      total += s;
+    });
+    if (c._hits > 1) total += (c._hits - 1) * 3;
+    if (toks.length > 1) {
+      var phrase = toks.join(' ');
+      for (var i = 0; i < c._kwn.length; i++) if (c._kwn[i].indexOf(phrase) > -1) {
+        total += 12; if (c._why.indexOf(c._kwp[i]) < 0) c._why.unshift(c._kwp[i]); break;
+      }
+    }
+    return total;
+  }
+
+  /* ---------- data in ---------- */
+  function setData(rows, subjectRows) {
+    var n = normalise(rows, subjectRows);
+    if (!n.courses.length) return false;
+    COURSES = n.courses; byId = {}; VOCAB = {};
+    COURSES.forEach(function (c) { index(c); byId[c.id] = c; c._words.forEach(function (w) { VOCAB[w] = 1; }); });
+    var present = {}, counts = {}; COURSES.forEach(function (c) { present[c.subject] = c.colour; counts[c.subject] = (counts[c.subject] || 0) + 1; });
+    var subjects = n.subjectOrder.filter(function (s, i, a) { return present[s] && a.indexOf(s) === i; });
+    Object.keys(present).forEach(function (s) { if (subjects.indexOf(s) < 0) subjects.push(s); });
+    subjects.sort(function (a, b) { return a.localeCompare(b); });
+    var sel = $('cf-subject'), current = sel.value;
+    sel.innerHTML = '<option value="">All subjects</option>' + subjects.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
+    sel.value = subjects.indexOf(current) > -1 ? current : '';
+    $('cf-key').innerHTML = subjects.map(function (s) {
+      return '<button type="button" data-subj="' + esc(s) + '" aria-pressed="false" style="--c:' + present[s] + ';--k:' + readable(present[s]) + '"><i aria-hidden="true"></i>' + esc(s) + (CONFIG.showCounts !== false ? ' <span>(' + counts[s] + ')</span>' : '') + '</button>';
+    }).join('');
+    syncKey();
+    if (CONFIG.feeNote) $('cf-fee-note').textContent = CONFIG.feeNote;
+    if (!SHOW_FEE) $('cf-fee-note').hidden = true;
+    return true;
+  }
+  function syncKey() {
+    var v = $('cf-subject').value;
+    root.querySelectorAll('[data-subj]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-subj') === v ? 'true' : 'false'); });
+  }
+
+  /* ---------- order of the full list ---------- */
+  function listOrder(a, b) {
+    if (CONFIG.sortBy === 'custom') {
+      var ao = isFinite(a.order), bo = isFinite(b.order);
+      if (ao && bo && a.order !== b.order) return a.order - b.order;
+      if (ao !== bo) return ao ? -1 : 1;
+    }
+    if (CONFIG.sortBy === 'title') return a.title.localeCompare(b.title);
+    return a.name.localeCompare(b.name) || a.title.localeCompare(b.title);
+  }
+
+  /* ---------- render ---------- */
+  function renderResults() {
+    var q = $('cf-q').value.trim(), toks = tokens(q), subj = $('cf-subject').value;
+    var list = COURSES.map(function (c) {
+      if (!toks.length) { c._hits = 0; c._why = []; return { c: c, s: 1 }; }
+      return { c: c, s: scoreCourse(c, toks) };
+    }).filter(function (r) { return r.s > 0 && (!subj || r.c.subject === subj); });
+    if (toks.length) list.sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); });
+    else list.sort(function (a, b) { return listOrder(a.c, b.c); });
+    if (toks.length > 1 && list.length && list[0].c._hits === toks.length) list = list.filter(function (r) { return r.c._hits === toks.length; });
+
+    $('cf-count').textContent = list.length + (list.length === 1 ? ' course' : ' courses') + (q ? ' matching "' + q + '"' : '') + (subj ? ' in ' + subj : '');
+    if (!list.length) {
+      $('cf-results').innerHTML = '<li class="cf-empty"><strong>No courses match that yet.</strong><p>Try fewer words, a broader subject, or clear the search.</p></li>';
+      return;
+    }
+    $('cf-results').innerHTML = list.map(function (r) {
+      var c = r.c, saved = state.saved.indexOf(c.id) > -1, cmp = state.compare.indexOf(c.id) > -1;
+      var why = (toks.length && c._why && c._why.length) ? '<p class="cf-why"><strong>Covers:</strong> ' + esc(c._why.slice(0, 3).join(', ')) + '</p>' : '';
+      var facts = [SHOW_LOCATION ? c.location : '', SHOW_FEE ? c.fee + ' (UK)' : ''].concat(c.partTimeOnly && CONFIG.showPartTime !== false ? ['Part-time'] : []).filter(Boolean);
+      return '<li class="cf-card' + (cmp ? ' is-comparing' : '') + '" style="--c:' + c.colour + ';--t:' + c._t + ';--k:' + c._k + '">' +
+        '<div class="cf-card-top"><div><span class="cf-tag">' + esc(c.subject) + '</span><h3>' + esc(c.title) + '</h3></div>' +
+        '<button type="button" class="cf-save" data-save="' + esc(c.id) + '" aria-pressed="' + saved + '" aria-label="Save ' + esc(c.title) + ' to my shortlist">' + heart + '</button></div>' +
+        '<p>' + esc(c.summary) + '</p>' + why +
+        (facts.length ? '<ul class="cf-facts" aria-label="Key facts">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+        '<div class="cf-card-foot"><label class="cf-check"><input type="checkbox" data-cmp="' + esc(c.id) + '"' + (cmp ? ' checked' : '') + '> Compare<span class="cf-sr"> ' + esc(c.title) + '</span></label>' +
+        (c.link ? (CONFIG.linkStyle === 'text'
+          ? '<a class="cf-more" href="' + esc(c.link) + '"' + TARGET + '>' + (c.linkIsSubject ? 'Find out more<span class="cf-sr"> about ' + esc(c.title) + ' on the ' + esc(c.subject) + ' page</span>' : 'View course<span class="cf-sr">: ' + esc(c.title) + '</span>') + '&nbsp;&rarr;</a>'
+          : '<a class="cf-go" href="' + esc(c.link) + '"' + TARGET + '><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M5.5 6l6 6-6 6M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cf-sr">' + (c.linkIsSubject ? 'Find out more about ' + esc(c.title) + ' on the ' + esc(c.subject) + ' page' : 'View course: ' + esc(c.title)) + NEWTAB_SR + '</span></a>') : '') + '</div></li>';
+    }).join('');
+  }
+  function renderShortlist() {
+    var saved = savedList();
+    $('cf-saved-n').textContent = saved.length;
+    $('cf-open-list').setAttribute('aria-label', 'My shortlist, ' + saved.length + (saved.length === 1 ? ' course' : ' courses'));
+    if (!saved.length) {
+      $('cf-list').innerHTML = '<li>Nothing saved yet. Use the heart on any course to add it here.</li>';
+      $('cf-list-actions').style.display = 'none';
+    } else {
+      $('cf-list').innerHTML = saved.map(function (c) {
+        return '<li><span>' + esc(c.title) + '</span><button type="button" class="cf-link" data-save="' + esc(c.id) + '">Remove<span class="cf-sr"> ' + esc(c.title) + '</span></button></li>';
+      }).join('');
+      $('cf-list-actions').style.display = 'flex';
+      var b = $('cf-compare-saved');
+      b.setAttribute('aria-disabled', saved.length < 2 ? 'true' : 'false');
+      b.textContent = saved.length > MAX_COMPARE ? 'Compare first 3' : 'Compare shortlist';
+    }
+    var body = 'Here is my Bath Spa University postgraduate shortlist:\n\n' +
+      saved.map(function (c) { return '- ' + c.title + (c.link ? ' (' + c.link + ')' : ''); }).join('\n') + '\n\nOpen my shortlist: ' + shareUrl();
+    $('cf-email').href = 'mailto:?subject=' + encodeURIComponent('My Bath Spa postgraduate shortlist') + '&body=' + encodeURIComponent(body);
+  }
+  function renderCompareButton() {
+    var n = compareList().length;
+    $('cf-cmp-n').textContent = n;
+    $('cf-compare').setAttribute('aria-disabled', n < 2 ? 'true' : 'false');
+    $('cf-compare').setAttribute('aria-label', 'Compare, ' + n + ' of 3 courses selected');
+  }
+  var ROWS_COMPARE = [
+    ['About the course', function (c) { return c.summary; }], ['Subject area', function (c) { return c.subject; }]]
+    .concat(SHOW_LOCATION ? [['Location', function (c) { return c.location; }]] : [])
+    .concat(SHOW_FEE ? [['UK fee (per year)', function (c) { return c.fee; }], ['Fee details', function (c) { return c.feeBasis; }]] : []);
+  var narrow = window.matchMedia ? window.matchMedia('(max-width: 600px)') : { matches: false };
+  function renderCompareTable() {
+    var cs = compareList().map(function (id) { return byId[id]; }), n = cs.length;
+    var cells = ROWS_COMPARE.map(function (r) { return [r[0], cs.map(function (c) { return esc(r[1](c) || '–'); })]; });
+    cells.push(['Find out more', cs.map(function (c) { return c.link ? '<a href="' + esc(c.link) + '"' + TARGET + '>' + (c.linkIsSubject ? esc(c.subject) + ' page<span class="cf-sr"> for ' + esc(c.title) + '</span>' : 'Course page<span class="cf-sr"> for ' + esc(c.title) + '</span>') + '</a>' : '–'; })]);
+    cells.push(['Shortlist', cs.map(function (c) {
+      var saved = state.saved.indexOf(c.id) > -1;
+      return '<button type="button" class="cf-btn ghost" data-save="' + esc(c.id) + '" aria-pressed="' + saved + '">' + (saved ? 'Saved' : 'Save') + '<span class="cf-sr"> ' + esc(c.title) + '</span></button>';
+    })]);
+    var head = cs.map(function (c) { return '<th scope="col" style="--c:' + c.colour + '">' + esc(c.title) + '</th>'; }).join('');
+    var t = $('cf-table');
+    if (narrow.matches) { // phones: each detail gets a full-width label row, courses sit side by side below it
+      t.className = 'cf-stack';
+      t.innerHTML = '<caption>Comparing ' + n + ' courses</caption><thead><tr>' + head + '</tr></thead><tbody>' +
+        cells.map(function (r) {
+          return '<tr class="cf-lab"><th scope="colgroup" colspan="' + n + '">' + r[0] + '</th></tr><tr>' + r[1].map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+    } else {
+      t.className = '';
+      t.innerHTML = '<caption>Comparing ' + n + ' courses</caption><thead><tr><td></td>' + head + '</tr></thead><tbody>' +
+        cells.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r[1].map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+    }
+  }
+  if (narrow.addEventListener) narrow.addEventListener('change', function () { if (!$('cf-compare-panel').hidden) renderCompareTable(); });
+  function refresh() {
+    renderResults(); renderShortlist(); renderCompareButton();
+    if (!$('cf-compare-panel').hidden) { if (compareList().length < 2) $('cf-compare-panel').hidden = true; else renderCompareTable(); }
+  }
+
+  /* ---------- actions ---------- */
+  function hint(msg) { $('cf-hint').textContent = msg; announce(msg); }
+  function openCompare(ids) {
+    if (ids) state.compare = ids.filter(function (id) { return byId[id]; }).slice(0, MAX_COMPARE);
+    if (compareList().length < 2) { hint('Tick "Compare" on 2 or 3 courses, then press Compare.'); return; }
+    hint('');
+    persist(); refresh(); renderCompareTable();
+    var p = $('cf-compare-panel'); p.hidden = false;
+    try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { p.scrollIntoView(); }
+    p.focus({ preventScroll: true });
+  }
+  function toggleSave(id, fromEl) {
+    if (!byId[id]) return;
+    var i = state.saved.indexOf(id);
+    if (i > -1) { state.saved.splice(i, 1); announce(byId[id].title + ' removed from your shortlist'); }
+    else { state.saved.push(id); announce(byId[id].title + ' saved to your shortlist'); }
+    persist();
+    var focusSel = fromEl && fromEl.closest('#cf-results') ? '#cf-results [data-save="' + id + '"]' : null;
+    refresh();
+    if (focusSel) { var el = root.querySelector(focusSel); if (el) el.focus(); }
+  }
+  function toggleCompare(id, on, box) {
+    var i = state.compare.indexOf(id);
+    if (on && i < 0) {
+      if (compareList().length >= MAX_COMPARE) { box.checked = false; hint('You can compare up to 3 courses. Untick one first.'); return; }
+      state.compare.push(id);
+    }
+    if (!on && i > -1) state.compare.splice(i, 1);
+    state.compare = compareList();
+    hint('');
+    announce(state.compare.length + ' of 3 courses selected to compare');
+    persist(); refresh();
+    var el = root.querySelector('#cf-results [data-cmp="' + id + '"]'); if (el) el.focus();
+  }
+
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-save],[data-q],[data-subj]');
+    if (!t) return;
+    if (t.hasAttribute('data-save')) toggleSave(t.getAttribute('data-save'), t);
+    else if (t.hasAttribute('data-q')) { $('cf-q').value = t.getAttribute('data-q'); renderResults(); }
+    else { var v = t.getAttribute('data-subj'); $('cf-subject').value = ($('cf-subject').value === v ? '' : v); syncKey(); renderResults(); }
+  });
+  root.addEventListener('change', function (e) {
+    if (e.target.hasAttribute('data-cmp')) toggleCompare(e.target.getAttribute('data-cmp'), e.target.checked, e.target);
+  });
+  var timer;
+  $('cf-q').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(renderResults, 200); });
+  $('cf-subject').addEventListener('change', function () { syncKey(); renderResults(); });
+  $('cf-reset').addEventListener('click', function () { $('cf-q').value = ''; $('cf-subject').value = ''; syncKey(); renderResults(); $('cf-q').focus(); });
+  $('cf-compare').addEventListener('click', function () { openCompare(); });
+  $('cf-compare-saved').addEventListener('click', function () { openCompare(savedList().map(function (c) { return c.id; })); });
+  $('cf-clear-cmp').addEventListener('click', function () { state.compare = []; persist(); $('cf-compare-panel').hidden = true; refresh(); announce('Comparison cleared'); $('cf-compare').focus(); });
+  $('cf-close-compare').addEventListener('click', function () { $('cf-compare-panel').hidden = true; $('cf-compare').focus(); });
+  $('cf-open-list').addEventListener('click', function () {
+    var p = $('cf-list-panel'), open = p.hidden;
+    p.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('cf-share').style.display = 'none';
+    if (open) p.focus();
+  });
+  $('cf-copy').addEventListener('click', function () {
+    var url = shareUrl(), btn = this, box = $('cf-share');
+    function fallback() { box.value = url; box.style.display = 'block'; box.focus(); box.select(); announce('Share link shown below. Copy it from the box.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { btn.textContent = 'Link copied'; announce('Share link copied'); setTimeout(function () { btn.textContent = 'Copy share link'; }, 2500); }, fallback);
+    } else fallback();
+  });
+
+  /* ---------- start ---------- */
+  if (FRAMED) { $('cf-email').setAttribute('target', '_top'); root.setAttribute('data-framed', '1'); }
+  load();
+  var openFromLink = readParams();
+  setData(ROWS, SUBJECT_ROWS);
+  refresh();
+  if (openFromLink) openCompare();
+
+  // Live Google Sheet: swap in the latest data if it loads
+  if (CONFIG.coursesCsv && window.fetch) {
+    Promise.all([fetchText(CONFIG.coursesCsv), CONFIG.subjectsCsv ? fetchText(CONFIG.subjectsCsv).catch(function () { return ''; }) : Promise.resolve('')])
+      .then(function (r) {
+        var rows = parseCSV(r[0]), subs = r[1] ? parseCSV(r[1]) : SUBJECT_ROWS;
+        if (setData(rows, subs)) { root.setAttribute('data-source', 'live'); refresh(); }
+      })
+      .catch(function (err) { root.setAttribute('data-source', 'built-in'); if (window.console) console.warn('Course finder: using built-in course list (' + err.message + ')'); });
+  }
+})();
+</script>
+
+</main>
+</body>
+</html>
